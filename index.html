@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <h2>Finance Tracker</h2>
+        </div>
+
+        <button id="themeToggle">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+    </header>
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="dashboard">
+
+        <div class="card">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <h3>Total Expenses</h3>
+            <h2 id="totalExpense">₹0</h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-wallet"></i>
+            <h3>Budget</h3>
+            <h2 id="budgetDisplay">₹0</h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-piggy-bank"></i>
+            <h3>Remaining</h3>
+            <h2 id="remainingAmount">₹0</h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-list"></i>
+            <h3>Transactions</h3>
+            <h2 id="transactionCount">0</h2>
+        </div>
+
+    </section>
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <!-- LEFT -->
+
+        <section class="left">
+
+            <!-- Budget -->
+
+            <div class="box">
+
+                <h2>
+                    <i class="fa-solid fa-bullseye"></i>
+                    Monthly Budget
+                </h2>
+
+                <div class="budget-container">
+
+                    <input
+                        type="number"
+                        id="budgetInput"
+                        placeholder="Enter Budget">
+
+                    <button id="setBudget">
+                        Set Budget
+                    </button>
+
+                </div>
+
+                <div class="progress">
+
+                    <div class="progress-bar" id="progressBar"></div>
+
+                </div>
+
+                <p id="budgetStatus">Budget Progress</p>
+
+            </div>
+
+            <!-- Add Expense -->
+
+            <div class="box">
+
+                <h2>
+                    <i class="fa-solid fa-plus"></i>
+                    Add Expense
+                </h2>
+
+                <form id="expenseForm">
+
+                    <input
+                        type="text"
+                        id="expenseName"
+                        placeholder="Expense Name"
+                        required>
+
+                    <input
+                        type="number"
+                        id="expenseAmount"
+                        placeholder="Amount"
+                        required>
+
+                    <input
+                        type="date"
+                        id="expenseDate"
+                        required>
+
+                    <select id="expenseCategory">
+
+                        <option>Food</option>
+                        <option>Transport</option>
+                        <option>Shopping</option>
+                        <option>Entertainment</option>
+                        <option>Bills</option>
+                        <option>Healthcare</option>
+                        <option>Education</option>
+                        <option>Travel</option>
+                        <option>Others</option>
+
+                    </select>
+
+                    <textarea
+                        id="expenseNote"
+                        placeholder="Notes (Optional)">
+                    </textarea>
+
+                    <button type="submit">
+                        Add Expense
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT -->
+
+        <section class="right">
+
+            <!-- Summary -->
+
+            <div class="box">
+
+                <h2>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Monthly Summary
+                </h2>
+
+                <div class="summary">
+
+                    <div>
+                        <h4>Highest Expense</h4>
+                        <p id="highestExpense">₹0</p>
+                    </div>
+
+                    <div>
+                        <h4>Average Spending</h4>
+                        <p id="averageExpense">₹0</p>
+                    </div>
+
+                    <div>
+                        <h4>This Month</h4>
+                        <p id="monthExpense">₹0</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Charts -->
+
+            <div class="box">
+
+                <h2>
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Expense Distribution
+                </h2>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+            <div class="box">
+
+                <h2>
+                    <i class="fa-solid fa-chart-column"></i>
+                    Monthly Spending
+                </h2>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= EXPENSE HISTORY ================= -->
+
+    <section class="history">
+
+        <div class="history-header">
+
+            <h2>
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Expense History
+            </h2>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchExpense"
+                    placeholder="Search...">
+
+                <select id="filterCategory">
+
+                    <option value="All">All Categories</option>
+                    <option>Food</option>
+                    <option>Transport</option>
+                    <option>Shopping</option>
+                    <option>Entertainment</option>
+                    <option>Bills</option>
+                    <option>Healthcare</option>
+                    <option>Education</option>
+                    <option>Travel</option>
+                    <option>Others</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="expenseTable">
+
+                <!-- JavaScript -->
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Personal Finance Tracker | Built with ❤️ using HTML, CSS & JavaScript
+        </p>
+
+    </footer>
+
+    <!-- JS -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

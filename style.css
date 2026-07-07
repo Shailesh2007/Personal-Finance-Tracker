@@ -1,0 +1,1533 @@
+/* ==========================================================
+   PERSONAL FINANCE TRACKER
+   STYLE.CSS (PART 1)
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:linear-gradient(135deg,#eef2ff,#dbeafe,#f5f3ff);
+    min-height:100vh;
+    color:#222;
+}
+
+/* ================= Scrollbar ================= */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#edf2f7;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#5b5bd6;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#3d3db5;
+}
+
+/* ================= Header ================= */
+
+header{
+
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 8%;
+
+    background:rgba(255,255,255,.85);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo i{
+
+    font-size:34px;
+    color:#5b5bd6;
+}
+
+.logo h2{
+
+    font-size:28px;
+    font-weight:700;
+    color:#222;
+}
+
+#themeToggle{
+
+    width:55px;
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#5b5bd6;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.4s;
+}
+
+#themeToggle:hover{
+
+    transform:rotate(20deg) scale(1.08);
+
+    background:#3d3db5;
+}
+
+/* ================= Dashboard ================= */
+
+.dashboard{
+
+    width:84%;
+
+    margin:40px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:28px;
+}
+
+.card{
+
+    background:rgba(255,255,255,.88);
+
+    border-radius:22px;
+
+    padding:30px;
+
+    text-align:center;
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.08);
+
+    transition:.4s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+
+    height:150px;
+
+    background:rgba(91,91,214,.08);
+
+    border-radius:50%;
+
+    right:-60px;
+
+    top:-60px;
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 25px 45px rgba(0,0,0,.14);
+}
+
+.card i{
+
+    font-size:45px;
+
+    color:#5b5bd6;
+
+    margin-bottom:18px;
+}
+
+.card h3{
+
+    font-size:17px;
+
+    color:#666;
+
+    font-weight:500;
+
+    margin-bottom:10px;
+}
+
+.card h2{
+
+    font-size:34px;
+
+    color:#111;
+
+    font-weight:700;
+}
+
+/* ================= Main Layout ================= */
+
+main{
+
+    width:84%;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:35px;
+
+    margin-bottom:50px;
+}
+
+/* ================= Box ================= */
+
+.box{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:28px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+}
+
+.box:hover{
+
+    transform:translateY(-5px);
+}
+
+.box h2{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:#333;
+
+    margin-bottom:25px;
+
+    font-size:24px;
+}
+
+.box h2 i{
+
+    color:#5b5bd6;
+}
+
+/* ================= Summary ================= */
+
+.summary{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+}
+
+.summary div{
+
+    background:linear-gradient(135deg,#5b5bd6,#7777ff);
+
+    color:white;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    text-align:center;
+
+    transition:.4s;
+}
+
+.summary div:hover{
+
+    transform:scale(1.05);
+}
+
+.summary h4{
+
+    font-weight:500;
+
+    margin-bottom:10px;
+
+    font-size:15px;
+}
+
+.summary p{
+
+    font-size:28px;
+
+    font-weight:bold;
+}
+
+/* ================= Charts ================= */
+
+canvas{
+
+    width:100% !important;
+
+    height:340px !important;
+}
+
+/* ================= Left & Right ================= */
+
+.left{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.right{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+/* ================= Animation ================= */
+
+.card,
+.box{
+
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+}
+
+/* ================= Utility ================= */
+
+.hidden{
+
+    display:none;
+}
+
+.text-center{
+
+    text-align:center;
+}
+
+.mt-20{
+
+    margin-top:20px;
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+}
+
+.round{
+
+    border-radius:20px;
+}
+/* ==========================================================
+   PERSONAL FINANCE TRACKER
+   STYLE.CSS (PART 2)
+   Forms • Budget • Buttons • Progress Bar
+========================================================== */
+
+/* ================= Budget Section ================= */
+
+.budget-container{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+#budgetInput{
+    flex:1;
+}
+
+/* ================= Form ================= */
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* ================= Inputs ================= */
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    padding:15px 18px;
+
+    border:2px solid #e5e7eb;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    outline:none;
+
+    background:#fff;
+
+    transition:.35s;
+}
+
+textarea{
+
+    min-height:120px;
+
+    resize:vertical;
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#999;
+}
+
+/* ================= Focus Effect ================= */
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:#5b5bd6;
+
+    box-shadow:0 0 0 5px rgba(91,91,214,.12);
+
+    transform:translateY(-2px);
+}
+
+/* ================= Buttons ================= */
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    outline:none;
+
+    transition:.35s;
+}
+
+/* Budget Button */
+
+#setBudget{
+
+    padding:15px 25px;
+
+    background:linear-gradient(135deg,#5b5bd6,#7777ff);
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    border-radius:14px;
+
+    box-shadow:0 12px 20px rgba(91,91,214,.25);
+}
+
+#setBudget:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 18px 30px rgba(91,91,214,.35);
+}
+
+/* Add Expense Button */
+
+form button{
+
+    padding:16px;
+
+    border-radius:15px;
+
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+    box-shadow:0 15px 25px rgba(79,70,229,.25);
+}
+
+form button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 22px 35px rgba(79,70,229,.35);
+}
+
+form button:active{
+
+    transform:scale(.98);
+}
+
+/* ================= Progress Bar ================= */
+
+.progress{
+
+    width:100%;
+
+    height:18px;
+
+    background:#ececec;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    margin-top:20px;
+
+    margin-bottom:15px;
+}
+
+.progress-bar{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:50px;
+
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+
+    transition:width .7s ease;
+}
+
+/* ================= Budget Status ================= */
+
+#budgetStatus{
+
+    font-weight:600;
+
+    font-size:15px;
+
+    color:#555;
+
+    margin-top:10px;
+}
+
+/* ================= Warning Colors ================= */
+
+.warning{
+
+    color:#e67e22 !important;
+}
+
+.danger{
+
+    color:#dc2626 !important;
+}
+
+.success{
+
+    color:#16a34a !important;
+}
+
+/* Progress Colors */
+
+.progress-green{
+
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+}
+
+.progress-orange{
+
+    background:linear-gradient(90deg,#f59e0b,#ea580c);
+}
+
+.progress-red{
+
+    background:linear-gradient(90deg,#ef4444,#dc2626);
+}
+
+/* ================= Input Icons Ready ================= */
+
+.input-group{
+
+    position:relative;
+}
+
+.input-group i{
+
+    position:absolute;
+
+    top:50%;
+
+    left:15px;
+
+    transform:translateY(-50%);
+
+    color:#888;
+}
+
+.input-group input{
+
+    padding-left:45px;
+}
+
+/* ================= Labels ================= */
+
+label{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#555;
+
+    margin-bottom:5px;
+}
+
+/* ================= Smooth Hover ================= */
+
+input:hover,
+select:hover,
+textarea:hover{
+
+    border-color:#b8b8ff;
+}
+
+/* ================= Small Fade Animation ================= */
+
+@keyframes pop{
+
+    0%{
+        transform:scale(.95);
+        opacity:0;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+form,
+.budget-container{
+
+    animation:pop .5s ease;
+}
+/* ==========================================================
+   PERSONAL FINANCE TRACKER
+   STYLE.CSS (PART 3)
+   Expense History • Search • Table • Footer
+========================================================== */
+
+/* ================= Expense History ================= */
+
+.history{
+
+    width:84%;
+
+    margin:40px auto;
+
+    background:#ffffff;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    overflow-x:auto;
+}
+
+/* ================= Header ================= */
+
+.history-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+}
+
+.history-header h2{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:#333;
+
+    font-size:28px;
+}
+
+.history-header h2 i{
+
+    color:#5b5bd6;
+}
+
+/* ================= Filters ================= */
+
+.filters{
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+#searchExpense{
+
+    width:260px;
+}
+
+#filterCategory{
+
+    width:220px;
+}
+
+/* ================= Table ================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+}
+
+/* Header */
+
+thead{
+
+    background:linear-gradient(135deg,#5b5bd6,#7474ff);
+
+    color:#fff;
+}
+
+thead th{
+
+    padding:18px;
+
+    text-align:center;
+
+    font-size:15px;
+
+    font-weight:600;
+}
+
+/* Rows */
+
+tbody tr{
+
+    transition:.35s;
+}
+
+tbody tr:nth-child(even){
+
+    background:#f8f9ff;
+}
+
+tbody tr:hover{
+
+    background:#eef2ff;
+
+    transform:scale(1.01);
+}
+
+tbody td{
+
+    padding:16px;
+
+    text-align:center;
+
+    border-bottom:1px solid #e5e7eb;
+
+    font-size:15px;
+
+    color:#444;
+}
+
+/* ================= Category Badge ================= */
+
+.category{
+
+    display:inline-block;
+
+    padding:8px 15px;
+
+    border-radius:50px;
+
+    color:#fff;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+/* Colors */
+
+.food{
+    background:#16a34a;
+}
+
+.transport{
+    background:#2563eb;
+}
+
+.shopping{
+    background:#ec4899;
+}
+
+.entertainment{
+    background:#9333ea;
+}
+
+.bills{
+    background:#f59e0b;
+}
+
+.healthcare{
+    background:#dc2626;
+}
+
+.education{
+    background:#0ea5e9;
+}
+
+.travel{
+    background:#14b8a6;
+}
+
+.others{
+    background:#6b7280;
+}
+
+/* ================= Amount ================= */
+
+.amount{
+
+    font-weight:bold;
+
+    color:#dc2626;
+
+    font-size:16px;
+}
+
+/* ================= Action Buttons ================= */
+
+.action-btn{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:10px;
+
+    color:white;
+
+    cursor:pointer;
+
+    margin:0 4px;
+
+    transition:.35s;
+}
+
+.edit-btn{
+
+    background:#3b82f6;
+}
+
+.delete-btn{
+
+    background:#ef4444;
+}
+
+.action-btn:hover{
+
+    transform:translateY(-3px) scale(1.08);
+
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+}
+
+/* ================= Empty State ================= */
+
+.empty{
+
+    text-align:center;
+
+    padding:40px;
+
+    color:#888;
+
+    font-size:18px;
+
+    font-weight:500;
+}
+
+.empty i{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+
+    color:#b8b8b8;
+
+    display:block;
+}
+
+/* ================= Charts ================= */
+
+canvas{
+
+    margin-top:20px;
+}
+
+/* ================= Footer ================= */
+
+footer{
+
+    margin-top:60px;
+
+    padding:25px;
+
+    text-align:center;
+
+    color:#666;
+
+    font-size:15px;
+
+    background:white;
+
+    box-shadow:0 -5px 20px rgba(0,0,0,.08);
+}
+
+footer p{
+
+    letter-spacing:.5px;
+}
+
+/* ================= Small Hover Effects ================= */
+
+.history,
+.card,
+.box{
+
+    transition:.4s;
+}
+
+.history:hover{
+
+    box-shadow:0 25px 45px rgba(0,0,0,.12);
+}
+
+/* ================= Smooth Table Animation ================= */
+
+tbody tr{
+
+    animation:fadeRow .4s ease;
+}
+
+@keyframes fadeRow{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+}
+/* ==========================================================
+   PERSONAL FINANCE TRACKER
+   STYLE.CSS (PART 4)
+   Responsive • Dark Mode • Animations • Final Touches
+========================================================== */
+
+
+/* =========================
+        DARK MODE
+========================= */
+
+body.dark{
+
+    background:#0f172a;
+    color:#f5f5f5;
+    transition:.4s;
+}
+
+body.dark header{
+
+    background:#1e293b;
+    box-shadow:none;
+}
+
+body.dark .logo h2{
+
+    color:white;
+}
+
+body.dark .box,
+body.dark .card,
+body.dark .history,
+body.dark footer{
+
+    background:#1e293b;
+    color:white;
+}
+
+body.dark .box h2,
+body.dark h3,
+body.dark p,
+body.dark td,
+body.dark th{
+
+    color:white;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+
+    background:#334155;
+    color:white;
+
+    border:1px solid #475569;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder{
+
+    color:#cbd5e1;
+}
+
+body.dark tbody tr:nth-child(even){
+
+    background:#243244;
+}
+
+body.dark tbody tr:hover{
+
+    background:#334155;
+}
+
+body.dark footer{
+
+    border-top:1px solid #334155;
+}
+
+
+/* =========================
+      BUTTON EFFECTS
+========================= */
+
+button{
+
+    transition:.35s ease;
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+}
+
+button:active{
+
+    transform:scale(.97);
+}
+
+
+/* =========================
+       CARD EFFECT
+========================= */
+
+.card{
+
+    cursor:pointer;
+}
+
+.card:hover{
+
+    transform:translateY(-12px) scale(1.02);
+
+    box-shadow:0 25px 40px rgba(0,0,0,.15);
+}
+
+
+/* =========================
+      BOX EFFECT
+========================= */
+
+.box{
+
+    overflow:hidden;
+    position:relative;
+}
+
+.box::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    background:rgba(91,91,214,.05);
+
+    border-radius:50%;
+
+    top:-40px;
+    right:-40px;
+}
+
+body.dark .box::before{
+
+    background:rgba(255,255,255,.05);
+}
+
+
+/* =========================
+      INPUT ANIMATION
+========================= */
+
+input,
+select,
+textarea{
+
+    transition:.35s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    transform:translateY(-2px);
+}
+
+
+/* =========================
+     TABLE EFFECTS
+========================= */
+
+tbody tr{
+
+    transition:.35s;
+}
+
+tbody tr:hover{
+
+    transform:scale(1.01);
+}
+
+
+/* =========================
+       ICON EFFECT
+========================= */
+
+.card i{
+
+    transition:.4s;
+}
+
+.card:hover i{
+
+    transform:rotate(-10deg) scale(1.15);
+}
+
+
+/* =========================
+       GRADIENT TEXT
+========================= */
+
+.logo h2{
+
+    background:linear-gradient(90deg,#5b5bd6,#8b5cf6);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+
+/* =========================
+      GLOW EFFECT
+========================= */
+
+#setBudget:hover,
+form button:hover{
+
+    box-shadow:0 0 20px rgba(91,91,214,.4);
+}
+
+
+/* =========================
+     RESPONSIVE 1200px
+========================= */
+
+@media(max-width:1200px){
+
+main{
+
+grid-template-columns:1fr;
+}
+
+.summary{
+
+grid-template-columns:repeat(3,1fr);
+}
+
+}
+
+
+/* =========================
+     RESPONSIVE 992px
+========================= */
+
+@media(max-width:992px){
+
+.dashboard{
+
+grid-template-columns:repeat(2,1fr);
+}
+
+.history-header{
+
+flex-direction:column;
+
+align-items:flex-start;
+}
+
+.filters{
+
+width:100%;
+}
+
+#searchExpense,
+#filterCategory{
+
+width:100%;
+}
+
+}
+
+
+/* =========================
+     RESPONSIVE 768px
+========================= */
+
+@media(max-width:768px){
+
+header{
+
+padding:18px 20px;
+}
+
+.dashboard{
+
+width:92%;
+
+grid-template-columns:1fr;
+}
+
+main{
+
+width:92%;
+}
+
+.history{
+
+width:92%;
+}
+
+.summary{
+
+grid-template-columns:1fr;
+}
+
+.logo h2{
+
+font-size:22px;
+}
+
+.card h2{
+
+font-size:28px;
+}
+
+.box h2{
+
+font-size:22px;
+}
+
+table{
+
+font-size:14px;
+}
+
+thead th,
+tbody td{
+
+padding:12px;
+}
+
+}
+
+
+/* =========================
+     RESPONSIVE 576px
+========================= */
+
+@media(max-width:576px){
+
+.logo{
+
+gap:10px;
+}
+
+.logo i{
+
+font-size:28px;
+}
+
+#themeToggle{
+
+width:45px;
+height:45px;
+}
+
+.card{
+
+padding:22px;
+}
+
+.box{
+
+padding:22px;
+}
+
+.history{
+
+padding:20px;
+}
+
+thead{
+
+display:none;
+}
+
+table,
+tbody,
+tr,
+td{
+
+display:block;
+
+width:100%;
+}
+
+tbody tr{
+
+margin-bottom:18px;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+tbody td{
+
+text-align:right;
+
+padding-left:50%;
+
+position:relative;
+}
+
+tbody td::before{
+
+position:absolute;
+
+left:15px;
+
+font-weight:bold;
+
+color:#5b5bd6;
+}
+
+tbody td:nth-child(1)::before{
+content:"Date";
+}
+
+tbody td:nth-child(2)::before{
+content:"Name";
+}
+
+tbody td:nth-child(3)::before{
+content:"Category";
+}
+
+tbody td:nth-child(4)::before{
+content:"Amount";
+}
+
+tbody td:nth-child(5)::before{
+content:"Notes";
+}
+
+tbody td:nth-child(6)::before{
+content:"Actions";
+}
+
+}
+
+
+/* =========================
+      FLOAT ANIMATION
+========================= */
+
+@keyframes floating{
+
+0%{
+
+transform:translateY(0px);
+}
+
+50%{
+
+transform:translateY(-6px);
+}
+
+100%{
+
+transform:translateY(0px);
+}
+
+}
+
+.card i{
+
+animation:floating 3s ease-in-out infinite;
+}
+
+
+/* =========================
+        FADE EFFECT
+========================= */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+}
+
+to{
+
+opacity:1;
+}
+
+}
+
+body{
+
+animation:fadeIn .7s ease;
+}
+
+
+/* =========================
+      SELECTION COLOR
+========================= */
+
+::selection{
+
+background:#5b5bd6;
+
+color:white;
+}
+
+
+/* =========================
+       END OF CSS
+========================= */
